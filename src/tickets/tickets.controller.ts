@@ -8,7 +8,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { TicketsService } from './tickets.service.js';
-import type { Payload, Priority, Status } from './ticket.interface.js';
+import type { Priority, Status } from './ticket.interface.js';
+import { CreateTicketDto } from './dto/create-ticket.dto.js';
 
 @Controller('tickets')
 export class TicketsController {
@@ -28,7 +29,7 @@ export class TicketsController {
   }
 
   @Post()
-  create(@Body() payload: Payload) {
-    return this.ticketService.create(payload);
+  create(@Body() createTicketDto: CreateTicketDto) {
+    return this.ticketService.create(createTicketDto);
   }
 }
