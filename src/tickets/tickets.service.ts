@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Ticket } from './ticket.interface.js';
+import { Payload, Priority, Status, Ticket } from './ticket.interface.js';
 
 @Injectable()
 export class TicketsService {
@@ -30,8 +30,20 @@ export class TicketsService {
     },
   ];
 
-  findAll() {
-    return this.tickets;
+  private nextTicketId = 4;
+
+  findAll(status?: Status, priority?: Priority) {
+    let tickets = this.tickets;
+
+    if (status) {
+      tickets = tickets.filter((ticket) => ticket.status === status);
+    }
+
+    if (priority) {
+      tickets = tickets.filter((ticket) => ticket.priority === priority);
+    }
+
+    return tickets;
   }
 
   findOne(id: number) {
@@ -40,6 +52,21 @@ export class TicketsService {
     if (!ticket) {
       throw new NotFoundException(`Ticket with ID ${id} not found!`);
     }
+
+    return ticket;
+  }
+
+  create(payload: Payload) {
+    const ticket: Ticket = {
+      id: this.nextTicketId++,
+      subject: payload.subject,
+      description: payload.description,
+      priority: payload.priority,
+      status: 'open',
+      createdAt: new Date().toISOString(),
+    };
+
+    this.tickets.push(ticket);
 
     return ticket;
   }

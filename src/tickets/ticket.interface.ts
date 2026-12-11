@@ -7,5 +7,7 @@ export interface Ticket {
   createdAt: string;
 }
 
-type Priority = 'low' | 'medium' | 'high';
-type Status = 'open' | 'closed';
+export type Payload = Pick<Ticket, 'subject' | 'description' | 'priority'>;
+
+export type Priority = 'low' | 'medium' | 'high';
+export type Status = 'open' | 'closed';
