@@ -8,19 +8,16 @@ import {
   Query,
 } from '@nestjs/common';
 import { TicketsService } from './tickets.service.js';
-import type { Priority, Status } from './ticket.interface.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
+import { FilterTicketsQueryDto } from './dto/filter-tickets-query.dto.js';
 
 @Controller('tickets')
 export class TicketsController {
   constructor(private readonly ticketService: TicketsService) {}
 
   @Get()
-  findAll(
-    @Query('status') status?: Status,
-    @Query('priority') priority?: Priority,
-  ) {
-    return this.ticketService.findAll(status, priority);
+  findAll(@Query() filters: FilterTicketsQueryDto) {
+    return this.ticketService.findAll(filters.status, filters.priority);
   }
 
   @Get(':id')
